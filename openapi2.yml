@@ -1,0 +1,486 @@
+openapi: 3.1.0
+info:
+  title: TP Web INSA Rennes
+  description: |-
+    Intro au dev d'un back-end REST en Java avec Spring et OpenAPI
+  version: 2024.0.0
+servers:
+  - url: "http://localhost:8080/api"
+
+tags: # Some annotations used to document the route descriptions (optional)
+  - name: hello
+    description: Démo
+paths:
+    /v1/public/hello/helloworld:
+        get:
+            tags:
+                - hello
+            responses:
+              '200':
+                description: c'est bon
+
+    /v1/public/todo/todo/{id}:
+        get:
+          tags:
+            - todo
+          summary: Returns an existing todo 
+          description: Returns an existing TODO given an ID
+          operationId: get
+          parameters:
+            - name: id
+              in: path
+              description: The TODO ID to get
+              required: true
+              schema:
+                type: integer
+                format: int64
+          responses:
+            '200':
+              description: Successful operation
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/Todo'
+            '400':
+              description: Invalid ID supplied
+        delete:
+          tags:
+            - player
+          summary: Deletes an existing todo
+          description: Deletes an existing Todo given an ID
+          operationId: deletePlayer
+          parameters:
+            - name: id
+              in: path
+              description: The player ID to delete
+              required: true
+              schema:
+                type: integer
+                format: int64
+          responses:
+            '200':
+              description: Successful operation
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/Todo'
+            '400':
+              description: Invalid ID supplied
+            '405':
+              description: Cannot delete the player (playercards with it exists)
+        put:
+          tags:
+            - todo
+          summary: replace a Todo in the Todo list
+          description: Replace a Todo in the Todo list 
+          operationId: put
+          parameters:
+            - name: id
+              in: path
+              description: The player ID to delete
+              required: true
+              schema:
+                type: integer
+                format: int64
+          requestBody:
+            content:
+              application/json:
+                schema: # Just the ID of the card
+                  $ref: '#/components/schemas/Todo'
+            required: true
+          responses: 
+            '200': 
+              description: Succesfull operationId
+              content:
+                application/json:
+                  schema: # Just the ID of the card
+                    $ref: '#/components/schemas/Todo'
+            '400':
+                description: Cannot add this Todo
+            '500':
+                description: Erreur 500 
+        
+        
+    /v1/public/todo/todo:
+      post:
+        tags:
+          - todo
+        summary: add a Todo in the Todo list
+        description: add a Todo in the Todo list 
+        operationId: post
+        requestBody:
+          content:
+            application/json:
+              schema: # Just the ID of the card
+                $ref: '#/components/schemas/Todo'
+          required: true
+        responses: 
+          '200': 
+            description: Succesfull operationId
+            content:
+              application/json:
+                schema: # Just the ID of the card
+                  $ref: '#/components/schemas/Todo'
+          '400':
+              description: Cannot add this Todo
+          '500':
+              description: Erreur 500
+      patch:
+          tags:
+            - todo
+          summary: modify a Todo in the Todo list
+          description: modify a Todo in the Todo list 
+          operationId: patch
+          requestBody:
+            content:
+              application/json:
+                schema: # Just the ID of the todo
+                  $ref: '#/components/schemas/Todo'
+            required: true
+          responses: 
+            '200': 
+              description: Succesfull operationId
+              content:
+                application/json:
+                  schema: # Just the ID of the todo
+                    $ref: '#/components/schemas/Todo'
+            '400':
+                description: Cannot add this Todo
+            '500':
+                description: Erreur 500
+          
+#Pour la V2
+
+
+
+    /v2/private/todo/todo/{id}:
+        get:
+          tags:
+            - todo
+          summary: Returns an existing todo 
+          description: Returns an existing TODO given an ID
+          operationId: get2
+          parameters:
+            - name: id
+              in: path
+              description: The TODO ID to get
+              required: true
+              schema:
+                type: integer
+                format: int64
+          responses:
+            '200':
+              description: Successful operation
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/Todo'
+            '400':
+              description: Invalid ID supplied
+        delete:
+          tags:
+            - player
+          summary: Deletes an existing todo
+          description: Deletes an existing Todo given an ID
+          operationId: deletePlayer2
+          parameters:
+            - name: id
+              in: path
+              description: The player ID to delete
+              required: true
+              schema:
+                type: integer
+                format: int64
+          responses:
+            '200':
+              description: Successful operation
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/Todo'
+            '400':
+              description: Invalid ID supplied
+            '405':
+              description: Cannot delete the player (playercards with it exists) 
+        patch:
+          tags:
+            - todo
+          summary: modify a Todo in the Todo list
+          description: modify a to todo by giving only the fields to modify in the request body by consuming a hashmap with the keys as the fields to modify and the values as the new values of these fields
+          operationId: patch22
+          parameters:
+            - name: id
+              in: path
+              description: The player ID to delete
+              required: true
+              schema:
+                type: integer
+                format: int64
+          requestBody:
+            content:
+              application/json:
+                schema: # Just the ID of the card
+                  $ref: '#/components/schemas/Todo'
+            required: true
+          responses: 
+            '200': 
+              description: Succesfull operationId
+              content:
+                application/json:
+                  schema: # Just the ID of the card
+                    $ref: '#/components/schemas/Todo'
+            '400':
+                description: Cannot add this Todo
+            '500':
+                description: Erreur 500
+        
+    /v2/private/todo/todo:
+      post:
+        tags:
+          - todo
+        summary: add a Todo in the Todo list
+        description: add a Todo in the Todo list 
+        operationId: post2
+        requestBody:
+          content:
+            application/json:
+              schema: # Just the ID of the card
+                $ref: '#/components/schemas/Todo'
+          required: true
+        responses: 
+          '200': 
+            description: Succesfull operationId
+            content:
+              application/json:
+                schema: # Just the ID of the card
+                  $ref: '#/components/schemas/Todo'
+          '400':
+              description: Cannot add this Todo
+          '500':
+              description: Erreur 500
+      
+      put:
+          tags:
+            - todo
+          summary: replace a Todo in the Todo list
+          description: Replace a Todo in the Todo list 
+          operationId: put2
+          requestBody:
+            content:
+              application/json:
+                schema: # Just the ID of the card
+                  $ref: '#/components/schemas/Todo'
+            required: true
+          responses: 
+            '200': 
+              description: Succesfull operationId
+              content:
+                application/json:
+                  schema: # Just the ID of the card
+                    $ref: '#/components/schemas/Todo'
+            '400':
+                description: Cannot add this Todo
+            '500':
+                description: Erreur 500
+    /v2/private/todo/todo/title/{title}:
+      get:
+        tags:
+          - todo
+        summary: Returns a list of todos with a title containing the given text
+        description: Returns a list of TODO with a title containing the given text
+        operationId: getByTitle
+        parameters:
+          - name: title
+            in: path
+            description: The text to search in the titles of the todos
+            required: true
+            schema:
+              type: string
+        responses:
+          '200':
+            description: Successful operation
+            content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Todo'
+          '400':
+            description: Invalid title supplied
+
+           
+    /v2/private/todolist/todolist: 
+      post:
+        tags:
+          - todolist
+        summary: add a Todo list in the Todo list
+        description: add a Todo list in the Todo list 
+        operationId: posttodolist
+        requestBody:
+          content:
+            #une chaine de caractères contenant le nom de la TodoList à créer
+            application/json:
+              schema:
+                type: string
+          required: true
+        responses: 
+          '200': 
+            description: Succesfull operationId
+            content:
+              application/json:
+                schema: # Just the ID of the card
+                  $ref: '#/components/schemas/TodoList'
+          '400':
+              description: Cannot add this Todo list
+          '500':
+              description: Erreur 500  
+
+          
+
+    /v2/private/todolist/todolist/{id}:
+      get:
+        tags:
+          - todolist
+        summary: Returns an existing todo list 
+        description: Returns an existing TODO list given an ID
+        operationId: gettodolist
+        parameters:
+          - name: id
+            in: path
+            description: The TODO list ID to get
+            required: true
+            schema:
+              type: integer
+              format: int64
+        responses:
+          '200':
+            description: Successful operation
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/TodoList'
+          '400':
+            description: Invalid ID supplied
+
+    /v2/private/todolist/todolist/addatodo/{idlist}/{idtodo}:
+      patch:
+        tags:
+          - todolist
+        summary: add a Todo to a Todo list
+        description: add a Todo to a Todo list 
+        operationId: patchAddTodoToTodoList
+        parameters:
+          - name: idlist
+            in: path
+            description: The TODO list ID to which we want to add the todo
+            required: true
+            schema:
+              type: integer
+              format: int64
+          - name: idtodo
+            in: path
+            description: The TODO ID that we want to add to the todo list
+            required: true
+            schema:
+              type: integer
+              format: int64
+        responses: 
+          '200': 
+            description: Succesfull operationId
+            content:
+              application/json:
+                schema: # Just the ID of the card
+                  $ref: '#/components/schemas/TodoList'
+          '400':
+              description: Cannot add this Todo to this Todo list (maybe the todo or the todo list doesn't exist)
+          '500':
+              description: Erreur 500
+
+    /v2/public/user/new:
+      post:
+        tags:
+          - user
+        summary: add a User in the User list
+        description: add a User in the User list 
+        operationId: postUser
+        requestBody:
+          content:
+            application/json:
+              schema: # Just the ID of the card
+                $ref: '#/components/schemas/UserDTO'
+          required: true
+        responses: 
+          '200': 
+            description: Succesfull operationId
+          '400':
+              description: Cannot add this User
+          '500':
+              description: Erreur 500
+    
+    /v2/public/user/login:
+      post:
+        tags:
+          - user
+        summary: login a User
+        description: login a User by checking if the login and password given in the request body are correct
+        operationId: loginUser
+        requestBody:
+          content:
+            application/json:
+              schema: # Just the ID of the card
+                $ref: '#/components/schemas/UserDTO'
+          required: true
+        responses: 
+          '200': 
+            description: Succesfull operationId
+          '400':
+              description: Cannot login this User (maybe the login doesn't exist or the password is incorrect)
+          '500':
+              description: Erreur 500
+
+   
+components:
+  schemas:
+    Todo:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          examples: [10, 1]
+        title:
+          type: string
+          examples: ["mon todo"]
+        description:
+          type: string
+          examples: ["je dois terminer mon TP de Web pour le prochain TP"]
+    
+    TodoList:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          examples: [10, 1]
+        name:
+          type: string
+          examples: ["ma todo list"]
+
+    NamedDTO:
+      type: object
+      properties:
+        name:
+          type: string
+          examples: ["mon todo list"]
+    
+    UserDTO:
+      type: object
+      properties:
+        login:
+          type: string
+          examples: ["mon login"]
+        pwd:
+          type: string
+          examples: ["mon mot de passe"]
+
+                  
